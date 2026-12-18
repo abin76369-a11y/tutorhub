@@ -1,0 +1,39 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: tutorhub
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: 'jdbc:mysql://localhost:3306/tutorhub?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true'
+    username: root
+    password: ${DB_PASSWORD:your_mysql_password}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 上传文件目录（二维码/老师照片），通过 /uploads/** 访问
+file:
+  upload-dir: ./data/upload
+
+jwt:
+  # HS256 要求密钥 >= 32 字节
+  secret: ${JWT_SECRET:your_jwt_secret_at_least_32_bytes}
+  access-expire: 7200000      # 访问令牌有效期：2 小时
+  refresh-expire: 604800000   # 刷新令牌有效期：7 天
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.tutorhub: debug

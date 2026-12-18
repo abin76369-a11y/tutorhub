@@ -1,0 +1,187 @@
+/* ============================================================
+   NutriMate 设计系统 —— 清新健康绿主题
+   全局令牌 + Element Plus 变量覆盖 + 通用工具类
+   ============================================================ */
+
+:root {
+  /* ---- 品牌色板 ---- */
+  --nm-primary: #22c55e;
+  --nm-primary-dark: #16a34a;
+  --nm-primary-deep: #15803d;
+  --nm-primary-light: #4ade80;
+  --nm-grad: linear-gradient(135deg, #34d399 0%, #22c55e 60%, #16a34a 100%);
+  --nm-grad-soft: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  --nm-sidebar-grad: linear-gradient(180deg, #14532d 0%, #166534 55%, #15803d 100%);
+
+  /* ---- 辅助色 ---- */
+  --nm-kcal: #f59e0b;      /* 热量橙 */
+  --nm-protein: #f97316;   /* 蛋白质 */
+  --nm-fat: #eab308;       /* 脂肪黄 */
+  --nm-carb: #22c55e;      /* 碳水绿 */
+  --nm-danger: #ef4444;
+
+  /* ---- 中性色 ---- */
+  --nm-bg: #f4f9f5;
+  --nm-text: #1f2937;
+  --nm-text-sub: #6b7280;
+  --nm-text-mute: #9ca3af;
+  --nm-card-radius: 16px;
+  --nm-shadow: 0 1px 3px rgba(16, 64, 32, 0.06), 0 4px 16px rgba(16, 64, 32, 0.06);
+  --nm-shadow-hover: 0 4px 12px rgba(16, 64, 32, 0.1), 0 12px 32px rgba(16, 64, 32, 0.12);
+
+  /* ---- Element Plus 主题覆盖：primary 全套换绿 ---- */
+  --el-color-primary: #22c55e;
+  --el-color-primary-light-3: #65d68f;
+  --el-color-primary-light-5: #90e2af;
+  --el-color-primary-light-7: #bbeed0;
+  --el-color-primary-light-8: #d0f4e0;
+  --el-color-primary-light-9: #e8faf0;
+  --el-color-primary-dark-2: #1b9e4b;
+  --el-border-radius-base: 10px;
+  --el-font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ============================================================
+   全局基础
+   ============================================================ */
+
+body {
+  background: var(--nm-bg);
+  color: var(--nm-text);
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c6e5d2;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9fd6b4;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================================
+   工具类
+   ============================================================ */
+
+/* 卡片 hover 上浮 */
+.nm-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.nm-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--nm-shadow-hover);
+}
+
+/* 渐变文字 */
+.nm-grad-text {
+  background: var(--nm-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 渐变主按钮（覆盖 el-button primary 的观感） */
+.nm-btn-grad.el-button--primary {
+  background: var(--nm-grad);
+  border: none;
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+.nm-btn-grad.el-button--primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.nm-btn-grad.el-button--primary:active {
+  transform: translateY(0);
+}
+
+/* 玻璃拟态卡片 */
+.nm-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 40px rgba(10, 60, 30, 0.18);
+}
+
+/* Element 卡片默认圆角/阴影微调 */
+.el-card {
+  border-radius: var(--nm-card-radius);
+  border: 1px solid #e8f2eb;
+  box-shadow: var(--nm-shadow) !important;
+}
+.el-card__header {
+  border-bottom: 1px solid #eef5f0;
+  font-weight: 600;
+}
+
+/* ============================================================
+   页面切换过渡（MainLayout router-view 用）
+   ============================================================ */
+
+.page-enter-active {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.page-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* 列表条目进出（TransitionGroup 用） */
+.list-enter-active,
+.list-leave-active {
+  transition: all 0.3s ease;
+}
+.list-enter-from {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+/* ============================================================
+   通用动画
+   ============================================================ */
+
+@keyframes nm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.nm-fade-up {
+  animation: nm-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nm-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.nm-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--nm-primary-dark);
+  animation: nm-blink 0.9s step-end infinite;
+}
